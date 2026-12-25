@@ -39,13 +39,15 @@ description: "Review an implementation plan with fresh context before the user r
    - **новый движок**: наследник `Engine` (`src/core/engine.h`), диспетчер в `Engine::load`,
      метаданные в `Models::catalog()`;
    - **конфиг**: настройки — через `Config` (`src/core/config.cpp`, QSettings), а не напрямую
-     в виджетах; при новых ключах — разумный дефолт в `config.cpp`.
+     в виджетах; при новых ключах — разумный дефолт в `config.cpp`;
+   - **термины**: план использует канонические имена из `GLOSSARY.md`; новые/изменённые
+     термины явно предложены пользователю и отражены в обновлении словаря.
 3. **Слои и полнота**: `src/core` → `src/system` → `src/gui`/`src/cli.cpp`, `resources/`,
    тесты (`tests/`), инструменты (`tools/`), упаковка (`packaging/`), доки. Ничего не забыто
    (обе конфигурации сборки, i18n, `CHANGELOG.md`, `README.md`, `README.ru.md`,
-   `docs/wiki/{en,ru}/`, ADR). Если есть спецификация (`docs/specs/`, `docs/plans/`):
-   план соответствует её требованиям и границам, покрывает сквозную проверку; открытые
-   вопросы не выданы за решённые.
+   `docs/wiki/{en,ru}/`, `GLOSSARY.md`, ADR). Если есть спецификация (`docs/specs/`,
+   `docs/plans/`): план соответствует её требованиям и границам, покрывает сквозную
+   проверку; открытые вопросы не выданы за решённые.
 4. **Проверяемость**: у ключевых шагов — понятная проверка/способ убедиться (ctest:
    `endpointer`, `cli-version`, `translations`; сборка с `SOTTO_WERROR=ON`; Whisper-only и
    sherpa; CLI smoke `QT_QPA_PLATFORM=offscreen build/sotto --version`). Если проверки нет —
@@ -54,8 +56,8 @@ description: "Review an implementation plan with fresh context before the user r
    tiling-композиторы (niri/Hyprland/sway), Wayland/X11; порталы вместо root; английский и
    русский интерфейс; светлая/тёмная тема.
 6. **Документирование**: что обновить (`AGENTS.md` в рамках бюджета ≤ ~20 КБ, `CHANGELOG.md`,
-   `README.md`, `README.ru.md`, `docs/wiki/{en,ru}/`, ADR, `## Итог` в плане); ссылки без
-   номеров строк.
+   `README.md`, `README.ru.md`, `docs/wiki/{en,ru}/`, `GLOSSARY.md`, ADR, `## Итог` в плане);
+   ссылки без номеров строк.
 7. **Риски и границы**: совместимость конфига/формата моделей/CLI, откат, лишний скоуп
    (YAGNI); план не превратился в пошаговую инструкцию (преждевременная спецификация).
 

@@ -2,7 +2,8 @@
 
 **Обязательно:** прочитай `RULES.md` целиком перед любой задачей и следуй ему. При конфликте
 `RULES.md` и этого файла побеждает `RULES.md`. Процесс EPCC — `docs/featureflow.md` и
-`.agents/skills/`.
+`.agents/skills/`. Доменные термины — `GLOSSARY.md`; перед задачами, меняющими терминологию,
+модели или UI-тексты, прочитай его.
 
 Sotto is a C++20 / Qt 6 Linux voice-typing app built with CMake into one `sotto` binary.
 Human docs: `CONTRIBUTING.md` and `docs/wiki/{en,ru}/`.
@@ -72,10 +73,15 @@ ctest --test-dir build --output-on-failure
   Без апрува плана код не пишется. Короткий путь — только по явной фразе пользователя
   («без процесса», «по короткому пути», «пропусти grilling»/«plan-review»); допущения
   фиксируются в плане/отчёте (`docs/featureflow.md`).
-- Контекст: правила/указатели — `RULES.md`/`AGENTS.md`/`docs/`, задача — спека/план и пути
-  к коду (не дампить логи/файлы), состояние — планы/ADR. Незаконченная фича при
-  закрытии сессии/паузе: обновить `## Прогресс` плана и `.agents/skills/session-handoff` →
-  `.scratch/handoffs/` (gitignored; `/tmp` reboot не переживает); фраза «подготовь handoff».
+- Контекст: правила/указатели — `RULES.md`/`AGENTS.md`/`GLOSSARY.md`/`docs/`, задача —
+  спека/план и пути к коду (не дампить логи/файлы), состояние — планы/ADR/handoff.
+  Незаконченная фича при закрытии сессии/паузе: обновить `## Прогресс` плана и
+  `.agents/skills/session-handoff` → `.scratch/handoffs/` (gitignored; `/tmp` reboot не
+  переживает); фраза «подготовь handoff».
+- Термины: доменный словарь — `GLOSSARY.md` (каноническое имя + «не использовать»); новые и
+  изменённые термины согласуются с пользователем и вносятся сразу (скилл `domain-modeling`).
+  ADR (`docs/adr/`) — только для трудно обратимых, неочевидных решений с реальным выбором
+  альтернатив (`docs/adr/README.md`).
 - Документация пользовательских изменений: `CHANGELOG.md`, `README.md`, `README.ru.md`,
   `docs/wiki/{en,ru}/`; архитектурные решения — ADR в `docs/adr/`.
 - Git — только вручную пользователем; агенту разрешены лишь read-only команды (`status`,

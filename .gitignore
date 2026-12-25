@@ -5,3 +5,6 @@
 /packaging/arch/pkg/
 *.pkg.tar.*
 __pycache__/
+
+# Local session handoffs (not committed)
+.scratch/
